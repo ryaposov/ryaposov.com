@@ -3,10 +3,7 @@ name: Build image and deploy with Coolify
 on:
   push:
     branches:
-      - main
       - master
-      # Temporary: deploy the migration branch until it is merged
-      - nuxt4-migration
   workflow_dispatch:
 
 concurrency:
