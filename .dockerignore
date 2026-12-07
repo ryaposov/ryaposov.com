@@ -1,0 +1,12 @@
+node_modules
+**/node_modules
+.nuxt
+.output
+.data
+.git
+.env
+.env.*
+!.env.example
+infra
+*.log
+.DS_Store
