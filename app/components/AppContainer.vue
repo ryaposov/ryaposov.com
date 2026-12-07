@@ -5,7 +5,7 @@
     :class="{
       'sm': ['md:app-max-w-752'],
       'md': ['md:app-max-w-912']
-    }[this.maxWidth]"
+    }[maxWidth]"
     class="component app-max-w-880 app-w-full md:app-mx-auto md:app-px-16"
   >
     <slot />
