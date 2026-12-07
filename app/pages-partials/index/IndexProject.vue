@@ -57,6 +57,7 @@
         :style="{ boxShadow: '0px 50px 60px -30px rgba(0, 0, 0, 0.2)' }"
         lazy
         sizing="fixed"
+        size="cover"
         v-bind="imageProps"
         class="app-rounded-16 app-overflow-hidden app-w-full app-block md:app-h-480"
       />
