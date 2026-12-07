@@ -1,0 +1,16 @@
+# Paste into the Coolify application's Docker Compose field.
+# GitHub Actions builds and pushes the image; Coolify only pulls and runs it.
+services:
+  site:
+    image: ghcr.io/ryaposov/ryaposov.com:production
+    expose:
+      - "3000"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=3000
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:3000/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
