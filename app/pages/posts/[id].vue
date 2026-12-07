@@ -78,35 +78,21 @@ export default defineNuxtComponent({
 
     return { post, otherPosts }
   },
-  head () {
-    return {
-      title: this.parsedPost.title,
-      meta: [
-        {
-          hid: 'description',
-          name: 'description',
-          content: this.$prismic.asText(this.post.data.introtext)
-        },
-        {
-          hid: 'og:description',
-          name: 'og:description',
-          property: 'og:description',
-          content: this.$prismic.asText(this.post.data.introtext)
-        },
-        {
-          hid: 'og:title',
-          name: 'og:title',
-          property: 'og:title',
-          content: this.parsedPost.title
-        },
-        {
-          hid: 'og:url',
-          name: 'og:url',
-          property: 'og:url',
-          content: this.$DOMAIN + this.$route.fullPath
-        }
-      ]
-    }
+  // `head` in defineNuxtComponent gets no component instance; `created` still runs in the setup context
+  created () {
+    useHead(() => {
+      const description = this.$prismic.asText(this.post.data.introtext)
+
+      return {
+        title: this.parsedPost.title,
+        meta: [
+          { key: 'description', name: 'description', content: description },
+          { key: 'og:description', property: 'og:description', content: description },
+          { key: 'og:title', property: 'og:title', content: this.parsedPost.title },
+          { key: 'og:url', property: 'og:url', content: this.$DOMAIN + this.$route.fullPath }
+        ]
+      }
+    })
   },
   computed: {
     otherParsedPosts () {
