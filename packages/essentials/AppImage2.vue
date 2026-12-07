@@ -3,7 +3,6 @@
     :class="rootClasses"
     :data-name="$NAME"
     class="app-image"
-    v-on="$listeners"
   >
     <source
       v-if="desktop"
@@ -20,7 +19,6 @@
     <img
       v-bind="imageOptions"
       class="app-max-w-initial"
-      v-on="$listeners"
     >
   </picture>
 </template>
@@ -122,7 +120,7 @@
           key: null,
           src: this.src,
           alt: this.alt,
-          lazy: this.lazy,
+          loading: this.lazy ? 'lazy' : undefined,
           class: [
             ...this.imageClasses,
             {

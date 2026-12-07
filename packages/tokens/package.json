@@ -1,13 +1,11 @@
 {
   "name": "@ryaposov/tokens",
   "version": "0.0.1",
+  "private": true,
   "scripts": {
-		"svg": "node ./icons/generate.js"
-	},
-	"devDependencies": {
-		"svg-sprite": "^1.5.0"
-	},
-	"bin": {
-		"@ryaposov-generate-icons": "./icons/generate.js"
-	}
+    "svg": "node ./icons/generate.js"
+  },
+  "bin": {
+    "@ryaposov-generate-icons": "./icons/generate.js"
+  }
 }

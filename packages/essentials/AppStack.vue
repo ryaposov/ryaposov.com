@@ -3,7 +3,7 @@
     :is="tag"
     :class="rootClasses"
     :data-name="$NAME"
-    :to="to"
+    :to="to || undefined"
   >
     <slot />
   </component>
