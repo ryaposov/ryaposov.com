@@ -6,8 +6,7 @@ RUN corepack enable
 
 # The whole source is needed at install time: `postinstall` runs `nuxt prepare`
 COPY . .
-# TODO: commit pnpm-lock.yaml and switch to `pnpm install --frozen-lockfile`
-RUN pnpm install
+RUN pnpm install --frozen-lockfile
 RUN pnpm build
 
 FROM node:22-alpine AS runtime
