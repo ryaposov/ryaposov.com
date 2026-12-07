@@ -4,12 +4,10 @@ FROM node:22-alpine AS build
 WORKDIR /app
 RUN corepack enable
 
-COPY package.json pnpm-workspace.yaml ./
-COPY packages ./packages
-# TODO: copy pnpm-lock.yaml and use `pnpm install --frozen-lockfile` once a lockfile is committed
-RUN pnpm install
-
+# The whole source is needed at install time: `postinstall` runs `nuxt prepare`
 COPY . .
+# TODO: commit pnpm-lock.yaml and switch to `pnpm install --frozen-lockfile`
+RUN pnpm install
 RUN pnpm build
 
 FROM node:22-alpine AS runtime
